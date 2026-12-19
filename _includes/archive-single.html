@@ -12,6 +12,14 @@
   {% assign title = post.title %}
 {% endif %}
 
+{% if post.collection == 'portfolio' and post.tags.size > 0 %}
+  <div class="portfolio-tags">
+    {% for tag in post.tags %}
+      <button type="button" class="portfolio-tag" data-filter="{{ tag | escape }}" aria-pressed="false">{{ tag }}</button>
+    {% endfor %}
+  </div>
+{% endif %}
+
 <div class="{{ include.type | default: "list" }}__item">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     {% if include.type == "grid" and teaser %}
