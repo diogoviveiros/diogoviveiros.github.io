@@ -2,6 +2,10 @@
 title: "Topic Similarity Clustering"
 excerpt: "Python app with Flask Web UI for clustering topics from CSV files using a transformer word vectorisation combined with hierarchichal clustering methods. (2025)"
 collection: portfolio
+tags: 
+  - Data Science
+  - Machine Learning
+  - NLP
 ---
 
 [View Project on Github](https://github.com/diogoviveiros/Topic-Similarity-Clustering)
