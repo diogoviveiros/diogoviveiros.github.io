@@ -2,6 +2,10 @@
 title: "MagSheet"
 excerpt: "Designed and coded firmware for a magnetically controlled Flexible Printed Circuit board with controllable magnetic coils during my time at the Actuated Experiences Laboratory (Axlab) at the University of Chicago. (2022)"
 collection: portfolio
+tags:
+  - Hardware Development
+  - Firmware Development
+  - Human Computer Interaction
 ---
 
 During my time at the Actuated Experiences Laboratory, I led the research of our Magsheet project. With Magsheet, we aimed to find new approaches to haptic interface design that builds upon the ideas from the paper [MagneLayer: Force Field Fabrication by Layered Magnetic Sheets](https://dl.acm.org/doi/10.1145/3313831.3376552). While MagneLayer demonstrated the power of combining layered magnetic fields for haptic interactions, Magsheet takes the concept further by integrating these magnetic patterns into a flexible PCB.
