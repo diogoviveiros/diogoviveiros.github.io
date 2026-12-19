@@ -3,15 +3,181 @@ layout: archive
 title: "Portfolio"
 permalink: /portfolio/
 author_profile: true
-redirect_from: 
-  - /projects/
 ---
 
 {% include base_path %}
 
 Here is an overview of what I have worked on. If you are curious about any of them, click on the title to get more details!
 
+{% assign all_tags = "" | split: "" %}
 {% for post in site.portfolio %}
-  {% include archive-single.html %}
+  {% if post.tags %}
+    {% assign all_tags = all_tags | concat: post.tags %}
+  {% endif %}
 {% endfor %}
+{% assign unique_tags = all_tags | uniq | sort %}
 
+<div class="portfolio-filters" role="group" aria-label="Filter portfolio projects by tag">
+  <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+  {% for tag in unique_tags %}
+    <button type="button" class="filter-btn" data-filter="{{ tag | escape }}" aria-pressed="false">{{ tag }}</button>
+  {% endfor %}
+</div>
+
+<div class="portfolio-toolbar">
+  <span id="portfolio-status" class="portfolio-status" aria-live="polite">
+    Showing all {{ site.portfolio | size }} projects
+  </span>
+
+  <div class="portfolio-controls">
+    <div class="portfolio-match-mode" role="group" aria-label="Tag matching mode" hidden>
+      <span class="match-label">Match:</span>
+      <button type="button" class="match-mode-btn active" data-mode="or" aria-pressed="true">Any (OR)</button>
+      <button type="button" class="match-mode-btn" data-mode="and" aria-pressed="false">All (AND)</button>
+    </div>
+    <button type="button" id="portfolio-clear" class="portfolio-clear" hidden>Clear filters</button>
+  </div>
+</div>
+
+<div id="portfolio-list">
+  {% for post in site.portfolio %}
+    <div class="portfolio-item" data-tags="{% if post.tags %}{{ post.tags | jsonify | escape }}{% else %}[]{% endif %}">
+      {% include archive-single.html %}
+    </div>
+  {% endfor %}
+</div>
+
+<p id="portfolio-empty" class="portfolio-empty" hidden>
+  No projects match all of the selected filters. Try switching to <strong>Any (OR)</strong> or clearing a tag.
+</p>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const filterBtns = Array.from(document.querySelectorAll('.portfolio-filters .filter-btn'));
+  const allBtn = document.querySelector('.portfolio-filters .filter-btn[data-filter="all"]');
+  const tagBtns = filterBtns.filter(btn => btn.dataset.filter !== 'all');
+  const tagPills = Array.from(document.querySelectorAll('.portfolio-tag'));
+  const modeBtns = Array.from(document.querySelectorAll('.match-mode-btn'));
+  const modeGroup = document.querySelector('.portfolio-match-mode');
+  const items = Array.from(document.querySelectorAll('#portfolio-list .portfolio-item'));
+  const statusEl = document.getElementById('portfolio-status');
+  const emptyEl = document.getElementById('portfolio-empty');
+  const clearBtn = document.getElementById('portfolio-clear');
+
+  const validTags = new Set(tagBtns.map(btn => btn.dataset.filter));
+  const selectedTags = new Set();
+  let matchMode = 'or'; // Change to 'and' to default to intersection matching
+
+  const itemData = items.map(el => {
+    try {
+      const parsed = JSON.parse(el.dataset.tags || '[]');
+      return { el, tags: Array.isArray(parsed) ? parsed : [] };
+    } catch {
+      return { el, tags: [] };
+    }
+  });
+
+  function updateView() {
+    const hasFilters = selectedTags.size > 0;
+    const activeList = Array.from(selectedTags);
+
+    if (allBtn) {
+      allBtn.classList.toggle('active', !hasFilters);
+      allBtn.setAttribute('aria-pressed', String(!hasFilters));
+    }
+
+    tagBtns.forEach(btn => {
+      const isSelected = selectedTags.has(btn.dataset.filter);
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    tagPills.forEach(pill => {
+      const isSelected = selectedTags.has(pill.dataset.filter);
+      pill.classList.toggle('active', isSelected);
+      pill.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    modeBtns.forEach(btn => {
+      const isCurrent = btn.dataset.mode === matchMode;
+      btn.classList.toggle('active', isCurrent);
+      btn.setAttribute('aria-pressed', String(isCurrent));
+    });
+
+    if (modeGroup) {
+      modeGroup.hidden = selectedTags.size < 2;
+    }
+
+    let visibleCount = 0;
+    itemData.forEach(({ el, tags }) => {
+      let matches = true;
+      if (hasFilters) {
+        matches = matchMode === 'and'
+          ? activeList.every(tag => tags.includes(tag))
+          : activeList.some(tag => tags.includes(tag));
+      }
+      el.style.display = matches ? '' : 'none';
+      if (matches) visibleCount++;
+    });
+
+    if (statusEl) {
+      statusEl.textContent = hasFilters
+        ? `Showing ${visibleCount} of ${itemData.length} projects`
+        : `Showing all ${itemData.length} projects`;
+    }
+    if (clearBtn) clearBtn.hidden = !hasFilters;
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+    // Sync URL state: ?tag=Machine+Learning&tag=A%2FB+Testing&mode=and
+    const url = new URL(window.location);
+    url.searchParams.delete('tag');
+    url.searchParams.delete('mode');
+    activeList.forEach(tag => url.searchParams.append('tag', tag));
+    if (selectedTags.size >= 2 && matchMode === 'and') {
+      url.searchParams.set('mode', 'and');
+    }
+    window.history.replaceState({}, '', url);
+  }
+
+  function toggleTag(tag) {
+    if (tag === 'all') {
+      selectedTags.clear();
+    } else if (selectedTags.has(tag)) {
+      selectedTags.delete(tag);
+    } else {
+      selectedTags.add(tag);
+    }
+    updateView();
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => toggleTag(btn.dataset.filter));
+  });
+
+  tagPills.forEach(pill => {
+    pill.addEventListener('click', () => toggleTag(pill.dataset.filter));
+  });
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      matchMode = btn.dataset.mode === 'and' ? 'and' : 'or';
+      updateView();
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      selectedTags.clear();
+      updateView();
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  params.getAll('tag').forEach(tag => {
+    if (validTags.has(tag)) selectedTags.add(tag);
+  });
+  if (params.get('mode') === 'and') matchMode = 'and';
+
+  updateView();
+});
+</script>
