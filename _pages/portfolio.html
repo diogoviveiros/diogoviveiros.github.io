@@ -42,8 +42,7 @@ Here is an overview of what I have worked on. If you are curious about any of th
 </div>
 
 <div id="portfolio-list">
-  {% for post in site.portfolio %}
-    <div class="portfolio-item" data-tags="{% if post.tags %}{{ post.tags | jsonify | escape }}{% else %}[]{% endif %}">
+  {% for post in site.portfolio %}div class="portfolio
       {% include archive-single.html %}
     </div>
   {% endfor %}
@@ -68,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const validTags = new Set(tagBtns.map(btn => btn.dataset.filter));
   const selectedTags = new Set();
-  let matchMode = 'or'; // Change to 'and' to default to intersection matching
+  let matchMode = 'or';
 
   const itemData = items.map(el => {
     try {
@@ -130,7 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (clearBtn) clearBtn.hidden = !hasFilters;
     if (emptyEl) emptyEl.hidden = visibleCount > 0;
 
-    // Sync URL state: ?tag=Machine+Learning&tag=A%2FB+Testing&mode=and
     const url = new URL(window.location);
     url.searchParams.delete('tag');
     url.searchParams.delete('mode');
