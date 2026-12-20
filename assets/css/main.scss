@@ -40,4 +40,110 @@
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands",
     "vendor/magnific-popup/magnific-popup"
-;
+
+
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.filter-btn {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--global-border-color, rgba(128, 128, 128, 0.4));
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.filter-btn:hover,
+.portfolio-tag:hover,
+.match-mode-btn:hover {
+  border-color: var(--global-link-color, #52adc8);
+}
+
+.filter-btn.active,
+.portfolio-tag.active,
+.match-mode-btn.active {
+  background: var(--global-link-color, #52adc8);
+  border-color: var(--global-link-color, #52adc8);
+  color: #ffffff;
+}
+
+.portfolio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light, inherit);
+}
+
+.portfolio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.portfolio-match-mode {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.portfolio-match-mode[hidden],
+.portfolio-clear[hidden],
+.portfolio-empty[hidden] {
+  display: none;
+}
+
+.match-mode-btn {
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--global-border-color, rgba(128, 128, 128, 0.35));
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.portfolio-clear {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--global-link-color, #52adc8);
+  font-size: 0.82rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.portfolio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.6rem;
+}
+
+.portfolio-tag {
+  padding: 0.15rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--global-border-color, rgba(128, 128, 128, 0.35));
+  background: rgba(128, 128, 128, 0.12);
+  color: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.portfolio-empty {
+  padding: 1.5rem 0;
+  font-style: italic;
+  color: var(--global-text-color-light, inherit);
+}
