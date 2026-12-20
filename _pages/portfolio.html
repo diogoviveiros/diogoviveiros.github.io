@@ -42,7 +42,8 @@ Here is an overview of what I have worked on. If you are curious about any of th
 </div>
 
 <div id="portfolio-list">
-  {% for post in site.portfolio %}div class="portfolio
+  {% for post in site.portfolio %}
+    <div class="portfolio-item" data-tags="{% if post.tags %}{{ post.tags | jsonify | escape }}{% else %}[]{% endif %}">
       {% include archive-single.html %}
     </div>
   {% endfor %}
